@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MBTI 可视化大作业</title>
+  <!-- 引入样式 -->
+  <link rel="stylesheet" href="/src/style.css">
+  <style>
+    /* 简单的页面布局样式 */
+    body {
+      margin: 0;
+      overflow-x: hidden; /* 防止横向滚动 */
+      background: #ffffff;
+    }
+    
+    /* 第一屏：地球 */
+    #section-globe {
+      width: 100%;
+      height: 100vh; /* 关键：占满一屏 */
+      position: relative;
+      overflow: hidden;
+    }
+    
+    /* 第二屏：词云 */
+    #section-cloud {
+      width: 100%;
+      min-height: 100vh;
+      background: #ffffff;
+      padding-bottom: 50px;
+      border-top: 1px solid #eee; /* 分割线 */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 第一屏：3D 地球 -->
+  <div id="section-globe">
+    <!-- D3 绘图容器 -->
+    <svg id="globe-svg"></svg>
+  </div>
+
+  <!-- 第二屏：16型人格词云 -->
+  <div id="section-cloud">
+    <!-- 词云内容将由 wordcloud.js 插入这里 -->
+  </div>
+
+  <!-- 关键：type="module" 且路径指向 /src/main.js -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

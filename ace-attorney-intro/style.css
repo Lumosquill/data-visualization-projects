@@ -1,0 +1,334 @@
+    /*全局基础样式*/
+    body {
+      font-family: "Microsoft YaHei", sans-serif;
+      margin: 0;
+      background-color: #252536;
+      color: #f0f0f0;
+    }
+
+    .topbar {
+    display: flex;
+    background-color:black;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    padding: 10px 8%;
+    font-family: "Arial", sans-serif;
+    position: sticky;/*粘性定位，使导航栏在滚动时保持可见*/
+    top: 0;
+    z-index: 1000;/*确保导航栏在其他内容之上*/
+    }
+
+    .logo {
+    font-size: 20px;
+    font-weight: bold;
+    }
+
+    .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+    }
+
+    .nav-links a {
+    color: white;
+    text-decoration: none;
+    }
+
+    nav a:hover {
+    color: white;
+    text-decoration: none; 
+    }
+    html {
+  scroll-behavior: smooth;
+}
+
+    header {
+    text-align: center;
+    background: url('./Pictures/bg1.jpg') center/cover no-repeat;
+    height: 410px; 
+    padding: 80px 20px;
+    text-shadow: 2px 2px 8px black;
+    }
+
+    header h1 {
+    font-size: 55px;
+    margin: 100;
+    color: gold;
+    font-family: "Georgia", "Times New Roman", serif; 
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 0 #333, 4px 4px 5px rgba(0,0,0,0.5);
+    }
+
+    header h2 {
+    font-size: 22px;
+    margin-top: 10px;
+    font-family: "Arial", "Helvetica", sans-serif;
+    text-shadow: 2px 2px 0 #333, 4px 4px 5px rgba(0,0,0,0.5);
+    color: white;
+    }
+
+    section {
+      padding: 20px 10%;
+      line-height: 1.8;/*文本行间距，数字为相对字体大小的倍数*/
+    }
+
+    /*游戏简介*/
+    .intro ul {
+      list-style-type: square;
+      padding-left: 20px;
+    }
+
+    /*角色卡片翻转*/
+    .characters {
+      display: flex;
+      gap: 40px;
+      justify-content: center;/*水平方向上居中对齐卡片*/
+      flex-wrap: wrap;/*允许卡片换行显示，超出一行的元素会自动移到下一行*/
+    }
+
+    .card {/*卡片容器外层*/
+      width: 200px;
+      height: 300px;
+      perspective: 7000px;
+    }
+
+    .card-inner {/*内层*/
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;/*使用3D效果*/
+      position: relative;
+    }
+
+    /*:hover是一个伪类，伪类是CSS提供的一种方式，用来选择元素的特定状态或特定类型*/
+    .card:hover .card-inner {/*鼠标悬停时.card-inner旋转180°，实现正反面切换*/
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;/*两面重叠在同一个位置*/
+      width: 100%;
+      height: 100%;
+      border: 2px solid #ccc;
+      border-radius: 10px;/*圆角边框*/
+      backface-visibility: hidden;/*隐藏背面*/
+      overflow: hidden;/*防止内容溢出边界*/
+    }
+
+    .card-front img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-back {
+      background-color: #333;
+      color: white;
+      transform: rotateY(180deg);/*背面初始旋转180°*/
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+    .detail-link {
+    color: whitesmoke;      
+    }
+
+    .detail-link:hover {
+    color: #ffcc00;       
+    }
+
+    #gameplay {
+    background-color: #111;
+    color: #eee;
+    padding: 20px;
+    border-radius: 12px;
+    font-family: 'Arial', sans-serif;
+    }
+
+    #gameplay h2 {
+    color: white;
+    text-align: center;
+    margin-bottom: 20px;
+    }
+
+    #gameplay h3 {
+    color: #ffdd66;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    }
+
+    .icon-list {
+    list-style: none;/*去掉默认列表样式*/
+    padding: 0;
+    }
+
+    .icon-list li {
+    background-color: #222;
+    border-left: 5px solid #ffcc00;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    font-size: 15px;
+    line-height: 1.5;
+    transition: transform 0.3s, background 0.3s;/*平滑过渡，而不是突然跳变*/
+    }
+
+    .icon-list li:hover {
+    transform: translateX(5px);//*悬停时向右移动5px*/
+    background-color: #333;
+    }
+
+    .icon-list li strong {
+    color: #ffcc00;
+    }
+    
+    table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #111;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.15);
+    }
+
+    th {
+    background-color: #2c2c2c; 
+    color: #ffcc00; 
+    padding: 12px;
+    border-bottom: 2px solid #ffcc00;
+    font-weight: 600;
+  }
+
+    td {
+    color: #ddd;
+    padding: 10px;
+    border-bottom: 1px solid #333;
+    }
+
+    tr:nth-child(even) { /*偶数行背景*/
+    background-color: #1a1a1a;
+    }
+
+    .cell-link {
+    color: white; /* 默认深蓝，稍亮 */
+    text-decoration: none;
+    transition: color 0.3s, transform 0.2s;
+    }
+
+    .cell-link:hover {
+    color: #64b5f6; /* hover 时更亮蓝 */
+    text-shadow: 0 0 5px #1e88e5;
+    transform: scale(1.05);
+    }
+
+    .decor-icon {
+    vertical-align: middle;
+    margin-right: 6px;
+    }
+    .news-gallery {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    }
+
+   .news-gallery a {
+    flex: 1;
+    text-decoration: none;
+    }
+
+    .news-gallery img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .news-gallery img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+ 
+    /* 页脚 */
+    footer {
+      background-color: #111;
+      text-align: center;
+      padding: 40px 10px;
+      color: #bbb;
+    }
+
+    footer form {
+      margin-bottom: 20px;
+    }
+
+    input, textarea {
+      width: 80%;
+      margin: 5px 0;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      background-color: #ff5050;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #ff3030;
+    }
+
+    a {
+      color: #4ecfff;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+    background-color: #111;
+    color: #ddd;
+    padding: 20px;
+    text-align: center;
+    }
+
+    footer a {
+    color: #ffcc00;
+    }
+
+    .social-icons {
+    margin-top: 10px;
+    }
+
+    .social-icons a {
+    text-decoration: underline;
+    text-decoration-color: transparent; 
+    }
+
+    .icon {
+    width: 30px;
+    height: 30px;
+    margin: 0 8px;
+    transition: transform 0.3s;
+    }
+
+    .icon:hover {
+    transform: scale(1.2);
+    
+    }
+
+
+  </style>
+</head>
+

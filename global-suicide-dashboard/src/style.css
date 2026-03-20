@@ -1,0 +1,92 @@
+html, body {
+    margin: 0; padding: 0;
+    width: 100vw; height: 100vh;
+    overflow: hidden;
+    background-color: #0d1117;
+    color: #fff;
+    font-family: -apple-system, sans-serif;
+}
+
+#app {
+    display: grid;
+    height: 100vh;
+    padding: 15px;
+    gap: 15px;
+    box-sizing: border-box;
+    grid-template-columns: 1fr 1fr 1fr 1.2fr;
+    grid-template-rows: 1.2fr 1fr 1fr;
+    /* 确保整个容器不会切断溢出的地图 */
+    overflow: visible; 
+}
+
+.chart-section {
+    background: rgba(22, 27, 34, 0.4);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+    overflow: visible; 
+}
+
+.area-gender { grid-column: 1 / 2; grid-row: 1 / 2; }
+.area-line   { grid-column: 1 / 2; grid-row: 2 / 4; }
+.area-stream { grid-column: 4 / 5; grid-row: 1 / 2; }
+.area-pcp    { grid-column: 4 / 5; grid-row: 2 / 4; }
+
+
+.area-map { 
+    grid-column: 2 / 4; 
+    grid-row: 1 / 4; 
+    background: transparent; 
+    display: flex;
+    flex-direction: column;
+    
+    position: relative;
+    z-index: 999 !important; 
+    
+    overflow: visible !important;
+    pointer-events: none; 
+}
+
+
+.area-map .chart-container {
+    flex: 1;
+    width: 100%;
+    position: relative;
+    overflow: visible !important;
+    pointer-events: all;
+}
+
+
+.area-map svg {
+    overflow: visible !important;
+    position: absolute;
+    z-index: 1000;
+}
+
+.chart-title {
+    font-size: 13px;
+    color: #58a6ff;
+    padding: 12px 15px;
+    margin: 0;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+
+.area-stream .chart-title,
+.area-pcp .chart-title {
+    text-align: right;
+}
+
+.chart-container { 
+    flex: 1; 
+    width: 100%; 
+    position: relative; 
+}
+
+
+.area-line svg, .area-stream svg, .area-pcp svg, .area-gender svg {
+    overflow: visible !important;
+}
